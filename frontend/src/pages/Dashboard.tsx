@@ -393,9 +393,9 @@ export default function Dashboard() {
                   <div className="bg-sky-500 h-2 rounded-full transition-all" style={{ width: `${(phase2?.progress || 0) * 100}%` }} />
                 </div>
               )}
-              {phase2?.status === 'completed' && phase2?.summary?.targets && (
+              {phase2?.status === 'completed' && !!phase2?.summary?.targets && (
                 <div className="grid grid-cols-2 gap-2 mt-2">
-                  {Object.entries(phase2.summary.targets as Record<string, any>).slice(0, 6).map(([label, data]: [string, any]) => (
+                  {Object.entries((phase2?.summary?.targets ?? {}) as Record<string, any>).slice(0, 6).map(([label, data]: [string, any]) => (
                     <div key={label} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 flex items-center justify-between text-xs">
                       <span className="font-medium truncate">{label}</span>
                       <span className={data.pct_loss > 1 ? 'text-red-500' : data.pct_loss > 0 ? 'text-yellow-500' : 'text-green-500'}>
@@ -424,12 +424,12 @@ export default function Dashboard() {
                       {phase3?.status === 'running'
                         ? `Analizando capa 2... ${Math.round((phase3?.progress || 0) * 100)}%`
                         : phase3?.status === 'completed'
-                          ? `${phase3?.summary?.arp_entries || 0} ARP · ${phase3?.summary?.interfaces_detected || 0} interfaces · ${phase3?.summary?.duplicate_macs || 0} duplicados · ${phase3?.summary?.primary_interface || '?'} (${phase3?.summary?.interface_stats?.speed || '?'})`
+                          ? `${phase3?.summary?.arp_entries || 0} ARP · ${phase3?.summary?.interfaces_detected || 0} interfaces · ${phase3?.summary?.duplicate_macs || 0} duplicados · ${phase3?.summary?.primary_interface || '?'} (${(phase3?.summary?.interface_stats as any)?.speed || '?'})`
                           : 'Analiza ARP, estadísticas de interfaz, broadcast y errores.'}
                     </p>
                     {phase3?.status === 'completed' && (phase3?.summary?.duplicates_detail as any[])?.length > 0 && (
                       <div className="mt-3 space-y-1">
-                        {((phase3.summary.duplicates_detail as any[]) || []).slice(0, 5).map((d: any, i: number) => (
+                        {((phase3?.summary?.duplicates_detail as any[]) || []).slice(0, 5).map((d: any, i: number) => (
                           <div key={i} className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-3 py-2 text-xs">
                             <span className="font-mono text-red-700 dark:text-red-400">{d.mac}</span>
                             <span className="text-red-500 mx-2">→</span>

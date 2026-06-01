@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiGet, apiPost } from '../lib/api';
+import { apiGet } from '../lib/api';
 
 interface InterfaceInfo {
   name: string;

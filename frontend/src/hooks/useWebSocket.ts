@@ -4,7 +4,7 @@ import { usePhaseStore } from '../stores/phaseStore';
 
 export function useWebSocket(projectId: string | null) {
   const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const reconnectAttempts = useRef(0);
 
   const setPhaseStatus = usePhaseStore((s) => s.setPhaseStatus);

@@ -21,7 +21,7 @@ interface CreateProject {
   interface?: string;
 }
 
-export const useProjectStore = create<ProjectStore>((set, get) => ({
+export const useProjectStore = create<ProjectStore>((set) => ({
   projects: [],
   current: null,
   loading: false,
