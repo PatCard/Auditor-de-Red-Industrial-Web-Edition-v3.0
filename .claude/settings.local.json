@@ -17,7 +17,14 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" localhost:5173/)",
       "Bash(curl -s localhost:5173/api/projects)",
       "Bash(python3 -c ' *)",
-      "Bash(echo \"exit: $?\")"
+      "Bash(echo \"exit: $?\")",
+      "Bash(npx tsc *)",
+      "Bash(./node_modules/.bin/tsc -b --noEmit)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(docker compose *)",
+      "Bash(curl *)",
+      "Bash(docker exec primer_cc-frontend-1 *)"
     ]
   }
 }

@@ -60,3 +60,19 @@ git push -u origin main
 git remote add origin https://github.com/PatCard/Auditor-de-Red-Industrial-Web-Edition-v3.0.git
 git branch -M main
 git push -u origin main
+
+
+
+Con docker
+
+# Matar backend
+fuser -k 8000/tcp
+fuser -k 8002/tcp
+
+# Matar frontend
+fuser -k 5173/tcp
+Luego lanza con Docker:
+bashcd ~/claude/primer_cc
+docker compose up -d
+Cuando termine accedes en http://192.168.1.10:3000
+
