@@ -1,0 +1,62 @@
+Conectarse al servidor
+
+ssh patricio@192.168.1.10
+Tmux — sesiones persistentes
+
+tmux new -s nombre - crear sesión
+Ctrl+B → D - desconectarse sin cerrar
+tmux attach -t nombre - reconectarse
+tmux ls - ver sesiones activas
+exit - cerrar sesión
+
+Arrancar la app
+Terminal 1 — backend
+
+cd ~/claude/primer_cc
+source .venv/bin/activate
+cd backend
+fuser -k 8002/tcp
+PYTHONPATH=. uvicorn app.main:app --port 8002 --reload
+
+
+Terminal 2 — frontend
+cd ~/claude/primer_cc/frontend
+npx vite --port 5173 --host
+Acceso en navegador: http://192.168.1.10:5173
+
+
+cd ~/claude/primer_cc
+claude
+Las variables de DeepSeek se cargan automáticamente desde ~/.bashrc
+
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_AUTH_TOKEN=sk-c4..........
+export ANTHROPIC_MODEL='deepseek-v4-pro[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='deepseek-v4-pro[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='deepseek-v4-pro[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4-flash
+export CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash
+export CLAUDE_CODE_EFFORT_LEVEL=max
+
+Ya están guardadas en ~/.bashrc, 
+así que no necesitas exportarlas manualmente 
+cargan solas al abrir el terminal.
+
+Quick setup — if you’ve done this kind of thing before
+https://github.com/PatCard/Auditor-de-Red-Industrial-Web-Edition-v3.0.git
+Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
+
+…or create a new repository on the command line
+echo "# Auditor-de-Red-Industrial-Web-Edition-v3.0" >> README.md
+git init
+git add .
+git commit -m "Se deasarrolla app que monitorea redes"
+git branch -M main
+git remote add origin https://github.com/PatCard/Auditor-de-Red-Industrial-Web-Edition-v3.0.git
+git push -u origin main
+
+
+…or push an existing repository from the command line
+git remote add origin https://github.com/PatCard/Auditor-de-Red-Industrial-Web-Edition-v3.0.git
+git branch -M main
+git push -u origin main

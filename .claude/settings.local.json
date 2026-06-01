@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(npx vite *)",
+      "Bash(curl -s http://localhost:8002/api/projects/e3d85190-1adc-480a-bb24-2b0d2446c0be/interfaces)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s http://localhost:8002/api/projects)",
+      "Bash(curl -s http://localhost:8002/health)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5173/api/projects)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5173/src/main.tsx)",
+      "Bash(curl -s http://localhost:5173/src/App.tsx)",
+      "Bash(curl -s http://localhost:5173/src/pages/ProjectDetail.tsx)",
+      "Bash(curl -s localhost:8002/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" localhost:5173/)",
+      "Bash(curl -s localhost:5173/api/projects)",
+      "Bash(python3 -c ' *)",
+      "Bash(echo \"exit: $?\")"
+    ]
+  }
+}
